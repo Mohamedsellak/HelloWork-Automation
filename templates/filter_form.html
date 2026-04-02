@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if filter %}Edit{% else %}New{% endif %} Filter{% endblock %}
+{% block page_subtitle %}{% if filter %}Update your search parameters{% else %}Create a new search filter{% endif %}{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="max-w-2xl mx-auto">
+        <form method="POST" class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div class="p-8 space-y-6">
+                <!-- Filter Name -->
+                <div class="space-y-2">
+                    <label for="name" class="block text-sm font-medium text-slate-700">
+                        Filter Name <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="name" name="name" required 
+                           value="{{ filter.name if filter else '' }}"
+                           placeholder="e.g., IT Alternance Paris"
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none">
+                    <p class="text-xs text-slate-500">A friendly name to identify this filter</p>
+                </div>
+                
+                <!-- Keywords -->
+                <div class="space-y-2">
+                    <label for="keywords" class="block text-sm font-medium text-slate-700">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            Keywords <span class="text-rose-500">*</span>
+                        </span>
+                    </label>
+                    <input type="text" id="keywords" name="keywords" required 
+                           value="{{ filter.keywords if filter else '' }}"
+                           placeholder="e.g., alternance informatique"
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none">
+                    <p class="text-xs text-slate-500">Search keywords (e.g., "alternance développeur", "web frontend")</p>
+                </div>
+                
+                <!-- Location -->
+                <div class="space-y-2">
+                    <label for="location" class="block text-sm font-medium text-slate-700">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Location
+                        </span>
+                    </label>
+                    <input type="text" id="location" name="location" 
+                           value="{{ filter.location if filter else '' }}"
+                           placeholder="e.g., Paris, Lyon"
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none">
+                    <p class="text-xs text-slate-500">Leave empty for all locations</p>
+                </div>
+                
+                <!-- Two Column Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Contract Type -->
+                    <div class="space-y-2">
+                        <label for="contract_type" class="block text-sm font-medium text-slate-700">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                Contract Type
+                            </span>
+                        </label>
+                        <select id="contract_type" name="contract_type"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none bg-white">
+                            <option value="Alternance" {% if filter and filter.contract_type == 'Alternance' %}selected{% endif %}>🎓 Alternance</option>
+                            <option value="CDI" {% if filter and filter.contract_type == 'CDI' %}selected{% endif %}>📋 CDI</option>
+                            <option value="CDD" {% if filter and filter.contract_type == 'CDD' %}selected{% endif %}>📄 CDD</option>
+                            <option value="Stage" {% if filter and filter.contract_type == 'Stage' %}selected{% endif %}>🎯 Stage</option>
+                            <option value="Travail_temp" {% if filter and filter.contract_type == 'Travail_temp' %}selected{% endif %}>⏰ Travail Temporaire</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Time Filter -->
+                    <div class="space-y-2">
+                        <label for="time_filter" class="block text-sm font-medium text-slate-700">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Time Filter
+                            </span>
+                        </label>
+                        <select id="time_filter" name="time_filter"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none bg-white">
+                            <option value="h" {% if filter and filter.time_filter == 'h' %}selected{% endif %}>Last 24 hours</option>
+                            <option value="d" {% if filter and filter.time_filter == 'd' %}selected{% endif %}>Last 3 days</option>
+                            <option value="w" {% if filter and filter.time_filter == 'w' or not filter %}selected{% endif %}>Last week</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Another Two Column Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Radius -->
+                    <div class="space-y-2">
+                        <label for="radius" class="block text-sm font-medium text-slate-700">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                </svg>
+                                Search Radius
+                            </span>
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="radius" name="radius" min="0" max="100"
+                                   value="{{ filter.radius if filter else 0 }}"
+                                   class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">km</span>
+                        </div>
+                        <p class="text-xs text-slate-500">0 = exact location only</p>
+                    </div>
+                    
+                    <!-- Sort By -->
+                    <div class="space-y-2">
+                        <label for="sort_by" class="block text-sm font-medium text-slate-700">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+                                </svg>
+                                Sort By
+                            </span>
+                        </label>
+                        <select id="sort_by" name="sort_by"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none bg-white">
+                            <option value="relevance" {% if filter and filter.sort_by == 'relevance' or not filter %}selected{% endif %}>🎯 Relevance</option>
+                            <option value="date" {% if filter and filter.sort_by == 'date' %}selected{% endif %}>📅 Date</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Active Checkbox -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <div class="relative">
+                            <input type="checkbox" name="is_active" {% if not filter or filter.is_active %}checked{% endif %}
+                                   class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 rounded-full peer-checked:bg-primary-500 transition-colors"></div>
+                            <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform peer-checked:translate-x-5"></div>
+                        </div>
+                        <div>
+                            <span class="font-medium text-slate-700">Active Filter</span>
+                            <p class="text-xs text-slate-500">This filter will be used for automatic scraping</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <!-- Info Box -->
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                    <div class="flex gap-3">
+                        <div class="flex-shrink-0">
+                            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-blue-800">Automatic Pagination</h4>
+                            <p class="text-sm text-blue-700 mt-1">All available pages will be scraped automatically. No need to set page limits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Footer -->
+            <div class="px-8 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+                <a href="{{ url_for('filters') }}" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 hover:border-slate-300 transition-all">
+                    Cancel
+                </a>
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl gradient-primary text-white font-medium shadow-lg shadow-primary-500/20 hover:shadow-xl hover:shadow-primary-500/25 transition-all hover:-translate-y-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Save Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

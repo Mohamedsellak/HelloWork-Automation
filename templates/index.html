@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Overview of your job hunting automation{% endblock %}
+
+{% block content %}
+<div class="space-y-8 animate-fade-in">
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <!-- Total Jobs -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover-lift">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">Total Jobs</p>
+                    <p class="text-3xl font-bold text-slate-800 mt-1">{{ stats.total_jobs }}</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- New Jobs -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover-lift">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">New (Direct)</p>
+                    <p class="text-3xl font-bold text-blue-600 mt-1">{{ stats.new_jobs }}</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Applied -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover-lift">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">Applied</p>
+                    <p class="text-3xl font-bold text-emerald-600 mt-1">{{ stats.applied_jobs }}</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Waiting -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover-lift">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">Waiting</p>
+                    <p class="text-3xl font-bold text-amber-600 mt-1">{{ stats.waiting_jobs }}</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- External -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover-lift">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">External</p>
+                    <p class="text-3xl font-bold text-purple-600 mt-1">{{ stats.external_jobs }}</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Filters -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover-lift">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-slate-500">Active Filters</p>
+                    <p class="text-3xl font-bold text-indigo-600 mt-1">{{ stats.total_filters }}</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-8 text-white shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+                <h3 class="text-2xl font-bold mb-2">Quick Actions</h3>
+                <p class="text-slate-300">Start scraping jobs or auto-apply to matching positions</p>
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <form method="POST" action="{{ url_for('scrape') }}">
+                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-slate-800 font-semibold shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        Scrape New Jobs
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('auto_apply') }}">
+                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl gradient-success text-white font-semibold shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0" {% if stats.new_jobs == 0 %}disabled{% endif %}>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Auto-Apply ({{ stats.new_jobs }})
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Active Filters -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-6 border-b border-slate-100">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-800">Active Filters</h3>
+                        <a href="{{ url_for('new_filter') }}" class="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Add New
+                        </a>
+                    </div>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    {% if filters %}
+                        {% for filter in filters %}
+                        <div class="p-4 hover:bg-slate-50 transition-colors">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="font-semibold text-slate-800 truncate">{{ filter.name }}</p>
+                                    <p class="text-sm text-slate-500 truncate">{{ filter.keywords }}</p>
+                                    {% if filter.location %}
+                                    <div class="flex items-center gap-1 mt-1 text-xs text-slate-400">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                        {{ filter.location }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="p-8 text-center">
+                            <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                </svg>
+                            </div>
+                            <p class="text-slate-500 mb-4">No filters yet</p>
+                            <a href="{{ url_for('new_filter') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-medium">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Create Filter
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Jobs -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-6 border-b border-slate-100">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-800">Recent Jobs</h3>
+                        <a href="{{ url_for('jobs') }}" class="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700">
+                            View All
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                {% if recent_jobs %}
+                <div class="divide-y divide-slate-100">
+                    {% for job in recent_jobs %}
+                    <div class="p-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h4 class="font-semibold text-slate-800 truncate">{{ job.title }}</h4>
+                                    {% if job.status == 'applied' %}
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium status-applied text-white">Applied</span>
+                                    {% elif job.status == 'waiting' %}
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium status-waiting text-white">Waiting</span>
+                                    {% elif job.status == 'external' %}
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium status-external text-white">External</span>
+                                    {% elif job.status == 'new' %}
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium status-new text-white">New</span>
+                                    {% elif job.status == 'failed' %}
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium status-failed text-white">Failed</span>
+                                    {% endif %}
+                                </div>
+                                <div class="flex items-center gap-4 text-sm text-slate-500">
+                                    <span class="flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                        </svg>
+                                        {{ job.company or 'N/A' }}
+                                    </span>
+                                    <span class="flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        </svg>
+                                        {{ job.location or 'N/A' }}
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="{{ job.application_url }}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium {% if job.status == 'external' %}bg-purple-100 text-purple-700 hover:bg-purple-200{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %} transition-colors">
+                                {% if job.status == 'external' %}Apply{% else %}View{% endif %}
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="p-12 text-center">
+                    <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">No jobs found yet</h4>
+                    <p class="text-slate-500 mb-6">Create a filter and scrape jobs to get started</p>
+                    <form method="POST" action="{{ url_for('scrape') }}">
+                        <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl gradient-primary text-white font-semibold shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            Start Scraping
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- How It Works -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+        <h3 class="text-lg font-semibold text-slate-800 mb-6">How It Works</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary-500/25">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 mb-2">1. Create Filters</h4>
+                <p class="text-sm text-slate-500">Set up search filters with your preferred keywords and locations</p>
+            </div>
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-2xl gradient-purple flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-500/25">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 mb-2">2. Scrape Jobs</h4>
+                <p class="text-sm text-slate-500">Automatically extract all matching job listings from HelloWork</p>
+            </div>
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-2xl gradient-success flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/25">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 mb-2">3. Auto-Apply</h4>
+                <p class="text-sm text-slate-500">One-click auto-apply to all direct HelloWork applications</p>
+            </div>
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-2xl gradient-warning flex items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/25">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </div>
+                <h4 class="font-semibold text-slate-800 mb-2">4. External Apply</h4>
+                <p class="text-sm text-slate-500">Apply manually to external recruiter sites and track progress</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

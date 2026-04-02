@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Applications</h2>
+</div>
+
+{% if applications %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Applied At</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td><a href="{{ app.job_offer.url }}" target="_blank">{{ app.job_offer.title }}</a></td>
+            <td>{{ app.job_offer.company }}</td>
+            <td>
+                <span class="badge 
+                    {% if app.status == 'applied' %}badge-success
+                    {% elif app.status == 'pending' %}badge-warning
+                    {% else %}badge-danger{% endif %}">
+                    {{ app.status }}
+                </span>
+            </td>
+            <td>{{ app.applied_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ app.notes or '-' }}</td>
+            <td>
+                <a href="{{ app.job_offer.url }}" target="_blank" class="btn btn-sm btn-info">View Job</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No applications yet. Use the "Auto Apply" button on the dashboard.</p>
+{% endif %}
+{% endblock %}

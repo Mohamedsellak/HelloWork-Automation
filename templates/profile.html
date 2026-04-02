@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Your Profile</h2>
+</div>
+
+<form method="POST" class="form">
+    <div class="form-group">
+        <label for="full_name">Full Name *</label>
+        <input type="text" id="full_name" name="full_name" required 
+               value="{{ profile.full_name if profile else '' }}"
+               placeholder="e.g., John Doe">
+    </div>
+    
+    <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required 
+               value="{{ profile.email if profile else '' }}"
+               placeholder="e.g., john.doe@example.com">
+    </div>
+    
+    <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" 
+               value="{{ profile.phone if profile else '' }}"
+               placeholder="e.g., +33 6 12 34 56 78">
+    </div>
+    
+    <div class="form-group">
+        <label for="notes">Notes (Optional)</label>
+        <textarea id="notes" name="notes" rows="5"
+                  placeholder="Any notes about your job search...">{{ profile.notes if profile else '' }}</textarea>
+        <small>Use this field for personal notes or preferences</small>
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+    </div>
+</form>
+
+<div class="info-box">
+    <h3>⚠️ Important Notes</h3>
+    <ul>
+        <li><strong>Already Connected:</strong> Make sure you're logged into your HelloWork account in your browser</li>
+        <li><strong>Auto-Apply Process:</strong> The system will click "Postuler" (Apply) twice - once to open the form and once to submit</li>
+        <li><strong>Pre-filled Forms:</strong> Since you're logged in, your profile should auto-fill the application form</li>
+        <li><strong>Visible Browser:</strong> You'll see the browser window during automation to verify the process</li>
+        <li><strong>Educational Purpose:</strong> This tool is for educational purposes only</li>
+        <li><strong>Review First:</strong> Always review job offers before applying</li>
+        <li><strong>Respect ToS:</strong> Use responsibly and respect HelloWork's terms of service</li>
+    </ul>
+</div>
+{% endblock %}
